@@ -28,7 +28,7 @@ Every ALU instruction writes the flags. If FLAGS is not renamed each branch has 
 
 ## Out-of-order core
 
-![Out-of-order core](docs/images/ooo_block_diagram.png)
+<img src="docs/images/out_of_order_core.png" alt="Out-of-order core" width="620">
 
 - 8 entry reorder buffer with 3 reservation stations and one common data bus
 - R0 to R3 and FLAGS are renamed
