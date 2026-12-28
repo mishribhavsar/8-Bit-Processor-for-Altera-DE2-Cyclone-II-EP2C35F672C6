@@ -49,6 +49,18 @@ Every ALU instruction writes the flags. If FLAGS is not renamed each branch has 
 | BEQ or BNE taken | Resolved in EX | 2 bubbles |
 | MUL or DIV | Pipeline stalls | 8 cycles |
 
+### Layout on Sky130
+
+The pipeline was taken from Verilog to GDSII with the open source Sky130 PDK. It meets timing with a 15 ns clock (66.7 MHz) and the layout is 454.5 µm × 454.5 µm. DRC has 0 violations and LVS matches. This is only the core without pads and it has not been fabricated.
+
+![Layout of the pipeline in KLayout](docs/images/pipeline_layout.png)
+
+This is the simulation of the final gates in GTKWave. The program adds the numbers from 1 to 10. R0 holds the running sum and `io_out` shows 55 when the core halts. `flush` goes high each time the branch is taken.
+
+![Simulation of the final gates](docs/images/pipeline_waveform.png)
+
+The scripts and reports are in the [second version](https://github.com/mishribhavsar/8-Bit-Processor-for-Altera-DE2-Cyclone-II-EP2C35F672C6-v2/tree/main/asic). The logic of the pipeline is the same in both.
+
 ## Instruction set
 
 ```
