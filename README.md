@@ -20,7 +20,9 @@ The out-of-order core takes 1.40x fewer cycles than the pipeline on three loop b
 | `mul_loop` | 598 | 2.82 | 1.68 | 1.67x | 3.16 |
 | `muldiv_mix` | 895 | 3.21 | 2.23 | 1.43x | 3.22 |
 
-![CPI per benchmark](docs/images/cpi_benchmarks.png)
+Simulation of `mul_loop` in GTKWave with both cores running the same program. The pipeline finishes in 1687 cycles and the out-of-order core finishes in 1007.
+
+![mul_loop on both cores](docs/images/mul_loop_pipeline_vs_ooo.png)
 
 Every ALU instruction writes the flags. If FLAGS is not renamed each branch has to wait for the compare to commit and the out-of-order core becomes slower than the pipeline on all three benchmarks.
 
