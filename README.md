@@ -101,27 +101,3 @@ Run `./sim/run_iverilog.sh` with Icarus Verilog. For ModelSim use `do run_models
 | `tb_cpu` | Each core against a reference model on 300 random programs |
 | `tb_bench` | The three benchmarks on all cores |
 | `tb_de2_top` | The board wrapper |
-
-## Running on the DE2 board
-
-1. Open `quartus/processor.qpf` in Quartus II 13.0 SP1 and compile it.
-2. Set the RUN/PROG switch to RUN and program the board in JTAG mode with `output_files/processor.sof`.
-3. Set SW[7:0] to 10 and press KEY[0] to reset. Then set SW[17] to 1.
-4. All three cores should stop with LEDR showing 0x37 which is 55.
-
-| Control | Function |
-|---|---|
-| KEY[0] | Reset |
-| KEY[1] | One clock step |
-| SW[17] | 0 for step mode and 1 for run mode |
-| SW[16:15] | Core shown on the display |
-| SW[14:13] | Register shown on HEX1 and HEX0 |
-| SW[7:0] | Input port |
-
-| Display | Shows |
-|---|---|
-| HEX7 and HEX6 | PC |
-| HEX5 to HEX2 | Instruction |
-| LEDR[7:0] | Output port |
-| LEDR[17] | HLT |
-| LEDG[4:0] | Flags |
