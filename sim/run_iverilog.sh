@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run all self-checking testbenches and the CPI benchmark with Icarus Verilog.
+# Run all self checking testbenches and the CPI benchmark with Icarus Verilog.
 set -e
 cd "$(dirname "$0")"
 RTL="../rtl/ALU.v ../rtl/pc.v ../rtl/muldiv.v ../rtl/Controlunit.v ../rtl/Register.v ../rtl/memory.v ../rtl/data_mem.v ../rtl/processor.v ../rtl/processor_pipe.v ../rtl/processor_ooo.v"

@@ -69,15 +69,15 @@ cyc | dispatch (pc:instr ->tag) | issue          | CDB    | commit     | ROB ent
  16 | (stall)                   | ALU:t5  MD:t2  |        | t4 pc 04   | 8     ADD runs and next MUL starts
 ```
 
-- INC, CMP and BNE of the first iteration run while the MUL is still busy.
-- BNE gets the flags of CMP in cycle 12 without waiting for CMP to commit.
-- The second MUL is dispatched in cycle 12 while the first one still owns the old R2.
-- The second MUL starts in cycle 16 as soon as the unit is free.
+* INC, CMP and BNE of the first iteration run while the MUL is still busy.
+* BNE gets the flags of CMP in cycle 12 without waiting for CMP to commit.
+* The second MUL is dispatched in cycle 12 while the first one still owns the old R2.
+* The second MUL starts in cycle 16 as soon as the unit is free.
 
 ## Limitations
 
-- Only one result per cycle on the CDB
-- One instruction dispatched and committed per cycle
-- A wrong branch waits until commit before it is corrected
-- Loads wait for all older stores
-- MUL/DIV is not pipelined
+* Only one result per cycle on the CDB
+* One instruction dispatched and committed per cycle
+* A wrong branch waits until commit before it is corrected
+* Loads wait for all older stores
+* MUL/DIV is not pipelined

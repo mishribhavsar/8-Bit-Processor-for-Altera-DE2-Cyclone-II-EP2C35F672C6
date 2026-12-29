@@ -1,4 +1,4 @@
-# 8-Bit RISC Processor
+# 8-Bit Processor for Altera DE2 Cyclone II EP2C35F672C6
 
 An 8-bit RISC processor in Verilog HDL for the Altera DE2 board (Cyclone II EP2C35F672C6). It has a 16-bit instruction encoding with 25 instructions and 5 flags. The same instruction set is built in three ways and all three cores run side by side on the board wrapper.
 
@@ -30,11 +30,11 @@ Every ALU instruction writes the flags. If FLAGS is not renamed each branch has 
 
 ## Out-of-order core
 
-- 8 entry reorder buffer with 3 reservation stations and one common data bus
-- R0 to R3 and FLAGS are renamed
-- Backward branches are predicted taken and forward branches are predicted not taken
-- A wrong branch is corrected when it commits
-- Stores write memory at commit and a load waits for all older stores
+* 8 entry reorder buffer with 3 reservation stations and one common data bus
+* R0 to R3 and FLAGS are renamed
+* Backward branches are predicted taken and forward branches are predicted not taken
+* A wrong branch is corrected when it commits
+* Stores write memory at commit and a load waits for all older stores
 
 [docs/ooo_design.md](docs/ooo_design.md) has a cycle by cycle trace. The waveform below is `mul_loop` in GTKWave. The MUL keeps its unit busy for 9 cycles while INC, CMP and BNE finish.
 

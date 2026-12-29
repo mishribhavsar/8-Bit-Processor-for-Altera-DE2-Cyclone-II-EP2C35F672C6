@@ -1,6 +1,6 @@
-# ModelSim / ModelSim-Altera: run all self-checking testbenches.
-#   GUI:   cd to sim/, then in the transcript:  do run_modelsim.do
-#   Batch: vsim -c -do run_modelsim.do
+# ModelSim / ModelSim Altera, run all self checking testbenches.
+#   GUI    cd to sim/, then in the transcript, do run_modelsim.do
+#   Batch  vsim -c -do run_modelsim.do
 # Working directory must be sim/ so "../mem/program.hex" resolves.
 
 if {[file exists work]} { vdel -lib work -all }
@@ -48,7 +48,7 @@ vsim -c work.tb_de2_top
 run -all
 quit -sim
 
-# 5) waveforms: pipelined core running the demo program
+# 5) waveforms, pipelined core running the demo program
 #    (for the out-of-order core use +define+OOO and add /tb_cpu/dut/head, tail,
 #     count, cdb_v, cdb_tag, flush)
 vlog -work work +incdir+../tb +define+PIPE {*}$RTL ../tb/tb_cpu.v

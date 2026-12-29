@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Instruction ROM: 256 x 16, loaded from a hex file made by tools/asm.py
+// Instruction ROM, 256 x 16, loaded from a hex file made by tools/asm.py
 module memory #(
     parameter PROGRAM_FILE = "../mem/program.hex"
 ) (

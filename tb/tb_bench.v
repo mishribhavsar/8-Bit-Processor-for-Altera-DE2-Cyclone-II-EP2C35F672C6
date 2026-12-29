@@ -1,9 +1,7 @@
-// -----------------------------------------------------------------------------
-// tb_bench.v  --  CPI comparison of the three cores on the same programs
-//   For each benchmark and input N: the reference model computes the expected
+// CPI comparison of the three cores on the same programs
+//   For each benchmark and input N, the reference model computes the expected
 //   final state, then each core runs to HLT; output port and registers must
 //   match the model, and cycles / instructions give the CPI.
-// -----------------------------------------------------------------------------
 `timescale 1ns/1ps
 module tb_bench;
     reg        clk = 0, rst = 1, en = 1;
@@ -50,7 +48,7 @@ module tb_bench;
                 u_s.MEM_inst.mem[k] = m_rom[k]; u_p.MEM_inst.mem[k] = m_rom[k]; u_o.MEM_inst.mem[k] = m_rom[k];
             end
             io_in = n;
-            // reference: run the model to HLT
+            // reference, run the model to HLT
             model_reset; n_ret = 0;
             while (!m_halted && n_ret < 5000) begin model_step(io_in); n_ret = n_ret + 1; end
             n_ret = n_ret - 1;                       // HLT not counted
