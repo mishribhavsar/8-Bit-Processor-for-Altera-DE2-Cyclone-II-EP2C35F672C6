@@ -14,6 +14,8 @@ This is the first version of the project. The [second version](https://github.co
 
 The out-of-order core takes 1.40x fewer cycles than the pipeline on three loop benchmarks with N = 100. This is the geometric mean.
 
+On a Lattice ECP5 the out-of-order core runs at 38.3 MHz and the pipeline at 69.9 MHz. So it needs fewer cycles but takes about 1.3x longer in real time. The second version improves the clock speed to 65.8 MHz.
+
 | Benchmark | Instructions | Pipeline CPI | Out-of-order CPI | Speedup | Out-of-order CPI without FLAGS renaming |
 |---|---|---|---|---|---|
 | `alu_loop` | 507 | 1.39 | 1.21 | 1.14x | 2.00 |
